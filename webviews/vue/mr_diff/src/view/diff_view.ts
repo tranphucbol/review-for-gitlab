@@ -106,6 +106,18 @@ const actionCommandId = (action: DiffAction) => `glDiff.${action}`;
 
 const isMac = () => /Mac|iPhone|iPad/.test(navigator.userAgent);
 
+const TEXT_EDITING_KEYS = new Set(['KeyA', 'KeyC', 'KeyV', 'KeyX', 'KeyY', 'KeyZ']);
+
+/**
+ * Copy, cut, paste, select all, undo and redo. In a webview these work only once the keydown
+ * reaches the window, where VS Code takes it and runs the edit back in the webview; Monaco
+ * handles select all, undo and redo itself for a focused textarea.
+ */
+const isTextEditingKey = (e: KeyboardEvent) =>
+  (isMac() ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey) &&
+  !e.altKey &&
+  (TEXT_EDITING_KEYS.has(e.code) || /^[acvxyz]$/i.test(e.key));
+
 /** A VS Code key as a Monaco keybinding; `undefined` for one Monaco cannot express. */
 const toMonacoKeybinding = (key: string): number | undefined => {
   const chords = parseKey(key, isMac());
@@ -510,8 +522,13 @@ export class DiffView {
             const content = document.createElement('div');
             content.className = 'gl-diff-thread-zone-content';
             domNode.appendChild(content);
-            ['mousedown', 'keydown', 'keypress', 'keyup', 'paste', 'copy', 'cut', 'drop'].forEach(
-              type => domNode.addEventListener(type, e => e.stopPropagation()),
+            ['mousedown', 'keypress', 'paste', 'copy', 'cut', 'drop'].forEach(type =>
+              domNode.addEventListener(type, e => e.stopPropagation()),
+            );
+            ['keydown', 'keyup'].forEach(type =>
+              domNode.addEventListener(type, e => {
+                if (!isTextEditingKey(e as KeyboardEvent)) e.stopPropagation();
+              }),
             );
             const zone: monaco.editor.IViewZone = {
               afterLineNumber: anchor.line,
