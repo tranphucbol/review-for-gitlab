@@ -1,3 +1,21 @@
+## [0.2.1](https://github.com/tranphucbol/review-for-gitlab/compare/v0.1.1...v0.2.1) (2026-12-12)
+
+Fork release, not published by GitLab. Built from upstream v3.101.1 for use against
+GitLab instances older than 15.5.
+
+
+### Bug Fixes
+
+* let copy, paste and undo shortcuts work in side-by-side diff comment boxes ([7190d6a](https://github.com/tranphucbol/review-for-gitlab/commit/7190d6a36be9340fe2ff3f982b978291258e1909))
+
+
+### Features
+
+* react to merge request comments with emoji ([91dae9f](https://github.com/tranphucbol/review-for-gitlab/commit/91dae9f760d321d83abe420155ee2af87e76512f))
+* show note edit and delete as icon buttons in the side-by-side diff ([44ba469](https://github.com/tranphucbol/review-for-gitlab/commit/44ba46922ffcc00aeb003327543762abda868ca2))
+
+
+
 # [0.2.0](https://github.com/tranphucbol/review-for-gitlab/compare/v0.1.1...v0.2.0) (2026-11-09)
 
 Fork release, not published by GitLab. Built from upstream v3.101.1 for use against
