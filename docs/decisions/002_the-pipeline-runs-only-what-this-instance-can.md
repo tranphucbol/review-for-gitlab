@@ -3,6 +3,7 @@
 **Status:** accepted - 2026-09-13
 **Status:** Marketplace publishing added by [015](015_the-extension-is-published-to-the-marketplace.md) - 2026-10-18
 **Status:** pipeline ported to GitHub Actions by [023](023_the-fork-is-hosted-on-github.md) - 2026-11-01
+**Status:** Open VSX publishing added by [026](026_the-extension-is-published-to-open-vsx.md) - 2026-12-20
 
 ## Context
 

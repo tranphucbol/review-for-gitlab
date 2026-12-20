@@ -62,8 +62,8 @@ from `src/desktop/` or `src/browser/` and calls no Node.js or browser API;
 - `scripts/` — the esbuild builds, packaging and workspace helpers behind the
   npm scripts
 - `.github/workflows/ci.yml` — the fork's pipeline on GitHub Actions: lint,
-  unit tests, the `.vsix`, the GitHub Release and the Marketplace. Upstream's
-  `.gitlab/` templates and `Dangerfile` stay as they came, unused
+  unit tests, the `.vsix`, the GitHub Release, the Marketplace and Open VSX.
+  Upstream's `.gitlab/` templates and `Dangerfile` stay as they came, unused
 - `docs/developer/`, `docs/user/` — upstream's documentation, kept as it came
 - `docs/decisions/` — the fork's append-only architectural rationale. Start at
   its [README](docs/decisions/README.md)
@@ -147,8 +147,9 @@ checksum as a workflow artifact. A `vX.Y.Z` tag adds `publish`: a GitHub
 Release carries the `.vsix` and its checksum as assets. An `X.Y.Z` tag, not a
 prerelease, also adds `publish-marketplace`: the Visual Studio Marketplace as
 `tranphucbol.review-for-gitlab`, signed in through a federated Azure identity
-in the `marketplace` environment with no stored secret. Nothing goes to Open
-VSX.
+in the `marketplace` environment with no stored secret, and `publish-openvsx`:
+Open VSX, through trusted publishing from the `openvsx` environment, again with
+no stored secret.
 
 ```sh
 node scripts/release.mjs patch --dry-run   # or minor, major, prerelease --pre beta, X.Y.Z
@@ -185,10 +186,13 @@ node scripts/release.mjs patch             # changelog, commit, tag, push after 
 - **The pipeline runs only what the fork can run.** It is
   `.github/workflows/ci.yml`; upstream's GitLab CI is not carried. A job that
   needs upstream's infrastructure or credentials the fork does not have is left
-  out, not left failing. The only credential is the Marketplace's, and it is an
-  Azure federated identity scoped to the `marketplace` environment.
+  out, not left failing. No publishing secret is stored: the Marketplace takes
+  an Azure federated identity scoped to the `marketplace` environment, and Open
+  VSX a trusted publisher scoped to the `openvsx` environment, both from
+  GitHub's ID token.
   [002](docs/decisions/002_the-pipeline-runs-only-what-this-instance-can.md),
-  [023](docs/decisions/023_the-fork-is-hosted-on-github.md)
+  [023](docs/decisions/023_the-fork-is-hosted-on-github.md),
+  [026](docs/decisions/026_the-extension-is-published-to-open-vsx.md)
 
 - **VS Code API newer than `engines.vscode` is declared locally and
   feature-detected.** The extension compiles against `@types/vscode` 1.82, so
@@ -300,14 +304,15 @@ node scripts/release.mjs patch             # changelog, commit, tag, push after 
   link in it at the fork's own project, repeats the "Fork release" paragraph,
   and tags `vX.Y.Z` on the default branch; the tag's workflow run creates the
   GitHub Release with the `.vsix` attached using `GITHUB_TOKEN` alone, and
-  publishes an `X.Y.Z` to the Marketplace. Only an admin can create, move or
-  delete a `v*` tag. The Marketplace line started at 0.0.1; the tags v3.101.1
-  to v3.107.1 belong to the old ID and are not the latest release.
+  publishes an `X.Y.Z` to the Marketplace and Open VSX. Only an admin can
+  create, move or delete a `v*` tag. The Marketplace line started at 0.0.1; the
+  tags v3.101.1 to v3.107.1 belong to the old ID and are not the latest release.
   [005](docs/decisions/005_a-release-tag-publishes-the-vsix-as-a-generic-package.md),
   [014](docs/decisions/014_the-release-is-created-with-the-job-token.md),
   [015](docs/decisions/015_the-extension-is-published-to-the-marketplace.md),
   [016](docs/decisions/016_the-marketplace-extension-starts-at-0-0-1.md),
-  [023](docs/decisions/023_the-fork-is-hosted-on-github.md)
+  [023](docs/decisions/023_the-fork-is-hosted-on-github.md),
+  [026](docs/decisions/026_the-extension-is-published-to-open-vsx.md)
 
 - **The extension is `tranphucbol.review-for-gitlab`, "Review for GitLab".**
   Code that looks itself up with `vscode.extensions.getExtension()` or builds a
