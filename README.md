@@ -34,6 +34,8 @@ for VS Code.
 ## Install
 
 - [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=tranphucbol.review-for-gitlab)
+- [Open VSX](https://open-vsx.org/extension/tranphucbol/review-for-gitlab), for VSCodium, Cursor
+  and other builds that use it
 - A `.vsix` from the [releases](https://github.com/tranphucbol/review-for-gitlab/releases)
   of this project
 
